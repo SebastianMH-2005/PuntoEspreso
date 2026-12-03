@@ -209,7 +209,7 @@ Los errores de la API responden en JSON con el campo `message`.
 
 ## Integrantes
 
-- Sebastian Millones Huayta
-- Alonso Esteban Dioses Ticona
-- Alexis Jordan Loayza Aquipucho
-- Carlos Daniel Macedo Benique
+- Sebastian Millones Huayta - Desarrollador full stack
+- Alonso Esteban Dioses Ticona – DBA (Administrador de bases de datos)
+- Carlos Daniel Macedo Benique – QA (quality assurance / tester)
+- Alexis Jordan Loayza Aquipucho – SEO (Especialista en marketing digital)
