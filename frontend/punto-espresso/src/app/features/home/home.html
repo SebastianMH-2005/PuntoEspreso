@@ -13,13 +13,53 @@
       Seleccionamos artesanalmente los mejores granos de las regiones cafetaleras más altas del
       país. Experimenta un cuerpo balanceado, un aroma intenso y un sabor excepcional en cada taza.
     </p>
-    <a routerLink="/catalogo" class="btn btn-cafe btn-lg">Explorar el Catálogo</a>
+    <div class="d-flex flex-column flex-sm-row justify-content-center gap-2 gap-sm-3">
+      <a routerLink="/carta" class="btn btn-cafe btn-lg px-4">
+        <i class="bi bi-journal-text me-2"></i>Ver la carta
+      </a>
+      <a routerLink="/catalogo" class="btn btn-outline-light btn-lg px-4">Explorar el Catálogo</a>
+    </div>
+    <ul class="hero-datos">
+      <li><i class="bi bi-geo-alt"></i>2 cafeterías en Lima</li>
+      <li><i class="bi bi-bag-check"></i>Pide en línea y recoge</li>
+      <li><i class="bi bi-credit-card"></i>Paga con tarjeta o Yape</li>
+    </ul>
   </div>
 </section>
 
 <app-carousel [diapositivas]="diapositivas" />
 
-<section class="container py-5">
+<section class="container py-5 favoritos" aria-labelledby="titulo-favoritos">
+  <div class="text-center mb-4">
+    <span class="eyebrow">Nuestra carta</span>
+    <h2 id="titulo-favoritos" class="fw-bold" style="color: var(--cafe-oscuro)">
+      Los favoritos de la casa
+    </h2>
+    <p class="text-muted mb-0">Una probadita de lo que preparan nuestros baristas cada día</p>
+  </div>
+
+  <div class="row g-3 g-lg-4">
+    @for (favorito of favoritos; track favorito.nombre) {
+      <div class="col-6 col-lg-3">
+        <a routerLink="/carta" class="fav">
+          <img [src]="favorito.imagen" [alt]="favorito.nombre" loading="lazy" />
+          <span class="fav-texto">
+            <span class="fav-nombre">{{ favorito.nombre }}</span>
+            <span class="fav-detalle">{{ favorito.detalle }}</span>
+          </span>
+        </a>
+      </div>
+    }
+  </div>
+
+  <div class="text-center mt-4">
+    <a routerLink="/carta" class="btn btn-cafe btn-lg px-4">
+      <i class="bi bi-journal-text me-2"></i>Ver la carta completa
+    </a>
+  </div>
+</section>
+
+<section class="container py-5 especialidades">
   <div class="text-center mb-4">
     <h2 class="fw-bold" style="color: var(--cafe-oscuro)">Nuestras Especialidades</h2>
     <p class="text-muted">Explora nuestra selección artesanal de barra y granos de origen</p>
@@ -29,6 +69,12 @@
     <div class="col-md-6">
       <article class="card h-100 border-0 shadow-sm">
         <div class="card-body p-4">
+          <img
+            class="especialidad-img rounded mb-3"
+            src="/img/frappe-mocha.jpg"
+            alt="Frappé mocha con crema batida"
+            loading="lazy"
+          />
           <h3 class="h4"><i class="bi bi-cup-hot me-2 text-crema"></i>Cafetería &amp; Bebidas</h3>
           <p class="text-muted">
             Frappés cremosos, lattes perfectamente texturizados y extracciones de espresso intensas
@@ -41,6 +87,12 @@
     <div class="col-md-6">
       <article class="card h-100 border-0 shadow-sm">
         <div class="card-body p-4">
+          <img
+            class="especialidad-img rounded mb-3"
+            src="/img/nosotros-tostado.jpg"
+            alt="Granos de café tostado"
+            loading="lazy"
+          />
           <h3 class="h4"><i class="bi bi-bag me-2 text-crema"></i>Café en Grano o Molido</h3>
           <p class="text-muted">
             Líneas gourmet premium con perfiles de tueste medio y oscuro. Variedades Bourbon y
@@ -49,6 +101,60 @@
           <a routerLink="/catalogo" class="btn btn-cafe">Ver Café en Grano</a>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="bg-white py-5" aria-labelledby="titulo-pasos">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="eyebrow">Pedir es fácil</span>
+      <h2 id="titulo-pasos" class="fw-bold" style="color: var(--cafe-oscuro)">Cómo hacer tu pedido</h2>
+    </div>
+    <div class="row g-4 text-center">
+      @for (paso of pasos; track paso.titulo; let i = $index) {
+        <div class="col-md-4">
+          <span class="paso-icono"><i class="bi" [class]="paso.icono" aria-hidden="true"></i></span>
+          <h3 class="h5 mt-3" style="color: var(--cafe-oscuro)">{{ i + 1 }}. {{ paso.titulo }}</h3>
+          <p class="text-muted mb-0 mx-auto" style="max-width: 20rem">{{ paso.texto }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="container py-5" aria-labelledby="titulo-locales">
+  <div class="text-center mb-4">
+    <span class="eyebrow">Visítanos</span>
+    <h2 id="titulo-locales" class="fw-bold" style="color: var(--cafe-oscuro)">Nuestros locales</h2>
+  </div>
+  <div class="row g-3 justify-content-center">
+    @for (sede of sedes; track sede.nombre) {
+      <div class="col-sm-6 col-lg-4">
+        <div class="sede card border-0 shadow-sm h-100">
+          <div class="card-body d-flex align-items-center gap-3">
+            <i class="bi bi-geo-alt-fill fs-3 text-crema" aria-hidden="true"></i>
+            <div>
+              <h3 class="h6 mb-0" style="color: var(--cafe-oscuro)">{{ sede.nombre }}</h3>
+              <span class="text-muted small">{{ sede.zona }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+  <div class="text-center mt-4">
+    <a routerLink="/contacto" class="btn btn-outline-secondary">Ver direcciones y horarios</a>
+  </div>
+</section>
+
+<section class="bg-cafe-oscuro text-white text-center py-5">
+  <div class="container">
+    <h2 class="fw-bold text-crema">¿Listo para tu pausa perfecta?</h2>
+    <p class="lead mb-4">Mira la carta y pide en línea, lo recoges cuando quieras.</p>
+    <div class="d-flex flex-column flex-sm-row justify-content-center gap-2 gap-sm-3">
+      <a routerLink="/carta" class="btn btn-cafe btn-lg px-4">Ver la carta</a>
+      <a routerLink="/catalogo" class="btn btn-outline-light btn-lg px-4">Comprar ahora</a>
     </div>
   </div>
 </section>

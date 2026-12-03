@@ -15,8 +15,8 @@
   opacity: 0;
   visibility: hidden; // evita que las diapositivas ocultas reciban foco o clics
   transition:
-    opacity 0s linear var(--fundido, 2s),
-    visibility 0s linear var(--fundido, 2s);
+    opacity 0s linear var(--fundido, 1.5s),
+    visibility 0s linear var(--fundido, 1.5s);
 }
 
 // Diapositiva que entra: aparece poco a poco por encima de la anterior
@@ -25,7 +25,7 @@
   opacity: 1;
   visibility: visible;
   transition:
-    opacity var(--fundido, 2s) ease-in-out,
+    opacity var(--fundido, 1.5s) ease-in-out,
     visibility 0s;
 }
 

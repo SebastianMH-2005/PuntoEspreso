@@ -5,7 +5,7 @@
     </a>
 
     <button
-      class="navbar-toggler"
+      class="navbar-toggler order-2"
       type="button"
       aria-label="Abrir menú"
       [attr.aria-expanded]="menuAbierto()"
@@ -14,7 +14,7 @@
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <div class="navbar-collapse collapse" [class.show]="menuAbierto()">
+    <div class="navbar-collapse collapse order-3 order-lg-0" [class.show]="menuAbierto()">
       <ul class="navbar-nav ms-auto gap-1">
         <li class="nav-item">
           <a class="nav-link" routerLink="/" routerLinkActive="active"
@@ -23,13 +23,13 @@
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/catalogo" routerLinkActive="active" (click)="cerrarMenu()">
-            <i class="bi bi-cup-straw me-1"></i>Catálogo
+          <a class="nav-link" routerLink="/carta" routerLinkActive="active" (click)="cerrarMenu()">
+            <i class="bi bi-journal-text me-1"></i>Carta
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/carta" routerLinkActive="active" (click)="cerrarMenu()">
-            <i class="bi bi-journal-text me-1"></i>Carta
+          <a class="nav-link" routerLink="/catalogo" routerLinkActive="active" (click)="cerrarMenu()">
+            <i class="bi bi-cup-straw me-1"></i>Catálogo
           </a>
         </li>
         <li class="nav-item">
@@ -40,15 +40,6 @@
         <li class="nav-item">
           <a class="nav-link" routerLink="/nosotros" routerLinkActive="active" (click)="cerrarMenu()">
             <i class="bi bi-people me-1"></i>Nosotros
-          </a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/carrito" routerLinkActive="active" (click)="cerrarMenu()">
-            <i class="bi bi-cart3 me-1"></i>Carrito
-            @if (cart.totalUnidades() > 0) {
-              <span class="badge rounded-pill bg-warning text-dark ms-1">{{ cart.totalUnidades() }}</span>
-            }
           </a>
         </li>
 
@@ -102,6 +93,110 @@
           </li>
         }
       </ul>
+    </div>
+
+    <!-- Carrito: solo el ícono, al extremo derecho. El detalle se despliega en un panel -->
+    <div class="carrito-wrap order-1 order-lg-last ms-auto ms-lg-2 me-2 me-lg-0">
+      <button
+        type="button"
+        class="boton-carrito"
+        aria-haspopup="dialog"
+        aria-controls="panel-carrito"
+        [attr.aria-expanded]="carritoAbierto()"
+        [attr.aria-label]="
+          cart.totalUnidades() > 0 ? 'Carrito, ' + cart.totalUnidades() + ' unidades' : 'Carrito vacío'
+        "
+        (click)="alternarCarrito()"
+      >
+        <i class="bi bi-cart3" aria-hidden="true"></i>
+        @if (cart.totalUnidades() > 0) {
+          <span class="contador">{{ cart.totalUnidades() }}</span>
+        }
+      </button>
+
+      @if (carritoAbierto()) {
+        <div class="panel-carrito" id="panel-carrito" role="dialog" aria-label="Tu carrito">
+          <div class="panel-cabecera">
+            <strong>Tu carrito</strong>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              aria-label="Cerrar carrito"
+              (click)="cerrarCarrito()"
+            ></button>
+          </div>
+
+          @if (cart.items().length === 0) {
+            <div class="panel-vacio">
+              <i class="bi bi-cart-x fs-2 text-crema" aria-hidden="true"></i>
+              <p>Tu carrito está vacío.</p>
+              <a routerLink="/catalogo" class="btn btn-cafe btn-sm" (click)="cerrarCarrito()">
+                Agregar productos
+              </a>
+            </div>
+          } @else {
+            <ul class="panel-lista">
+              @for (item of cart.items(); track item.idProducto) {
+                <li class="panel-item">
+                  <img
+                    [src]="'/img/' + item.imagen"
+                    [alt]="item.nombre"
+                    width="52"
+                    height="52"
+                    (error)="ocultarImagen($event)"
+                  />
+                  <div class="panel-info">
+                    <span class="panel-nombre">{{ item.nombre }}</span>
+                    <span class="panel-precio">
+                      {{ item.precio * item.cantidad | currency: 'PEN' : 'S/ ' : '1.2-2' }}
+                    </span>
+                    <div class="panel-cantidad">
+                      <button
+                        type="button"
+                        [attr.aria-label]="'Disminuir cantidad de ' + item.nombre"
+                        [disabled]="item.cantidad <= 1"
+                        (click)="cart.cambiarCantidad(item.idProducto, -1)"
+                      >
+                        −
+                      </button>
+                      <span aria-live="polite">{{ item.cantidad }}</span>
+                      <button
+                        type="button"
+                        [attr.aria-label]="'Aumentar cantidad de ' + item.nombre"
+                        [disabled]="item.cantidad >= item.stock"
+                        (click)="cart.cambiarCantidad(item.idProducto, 1)"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    class="panel-quitar"
+                    [attr.aria-label]="'Quitar ' + item.nombre"
+                    (click)="cart.quitar(item.idProducto)"
+                  >
+                    <i class="bi bi-trash3" aria-hidden="true"></i>
+                  </button>
+                </li>
+              }
+            </ul>
+
+            <div class="panel-pie">
+              <div class="panel-total">
+                <span>Total</span>
+                <strong>{{ cart.total() | currency: 'PEN' : 'S/ ' : '1.2-2' }}</strong>
+              </div>
+              <a routerLink="/carrito" class="btn btn-outline-light" (click)="cerrarCarrito()">
+                Ver carrito
+              </a>
+              <a routerLink="/checkout" class="btn btn-cafe" (click)="cerrarCarrito()">
+                Proceder al pago
+              </a>
+            </div>
+          }
+        </div>
+      }
     </div>
   </div>
 </nav>

@@ -22,7 +22,7 @@ export class Carousel implements OnInit {
   /** Proporción ancho/alto (como en CSS aspect-ratio): las imágenes se muestran siempre completas. */
     readonly proporcion = input('1024 / 502');
   /** Duración del fundido entre diapositivas, en milisegundos. */
-  readonly fundidoMs = input(2000);
+  readonly fundidoMs = input(1500);
 
   protected readonly actual = signal(0);
   protected readonly pausado = signal(false);
